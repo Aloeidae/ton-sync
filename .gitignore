@@ -1,0 +1,13 @@
+/ton-syncd
+/ton-syncd.exe
+*.exe
+*.test
+*.out
+node_modules/
+dist/
+coverage/
+.env
+*.db
+.ton-sync-data/
+.verify-tmp/
+.verify-evidence/
