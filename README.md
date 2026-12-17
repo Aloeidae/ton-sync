@@ -34,15 +34,25 @@ Install Go 1.26 and Node.js 20 before running these commands. On Windows, set `G
 go test -v ./...
 ```
 
-2. Start `ton-syncd` for a local collection:
+2. Start `ton-syncd` for a local collection (persists ops to `ops.wal` and the node key to `node.key` inside `-data`):
 
 ```bash
 go run ./cmd/ton-syncd \
   -adnl 127.0.0.1:0 \
   -ws 127.0.0.1:8765 \
   -http 127.0.0.1:8402 \
+  -data .ton-sync-data \
   -domain directory.ton \
   -collection relays
+```
+
+To enforce on-chain `SyncACL` authorization via TON liteservers and sync with remote peers, pass `-acl-contract`, `-network`, and `-peers`:
+
+```bash
+go run ./cmd/ton-syncd \
+  -acl-contract EQ... \
+  -network testnet \
+  -peers 203.0.113.10:19000@<64hexPubKey>
 ```
 
 3. Build and test the TypeScript SDK against a live `ton-syncd` process:

@@ -44,6 +44,7 @@ type Store struct {
 	childrenOf        map[envelope.OpHash][]envelope.OpHash
 	rejected          map[envelope.OpHash]struct{}
 	pending           map[envelope.OpHash]envelope.VerifiedOp
+	wal               *walFile
 }
 
 func New(collection envelope.CollectionID, provider acl.Provider) *Store {
@@ -94,6 +95,9 @@ func (s *Store) Ingest(ctx context.Context, op envelope.VerifiedOp) (IngestStatu
 	}
 
 	s.admitLocked(op)
+	if s.wal != nil {
+		_ = s.wal.appendOp(op.Raw())
+	}
 	return StatusAccepted, nil
 }
 
@@ -132,6 +136,9 @@ func (s *Store) DrainPending(ctx context.Context) (accepted int, dropped int) {
 		if status == StatusAccepted {
 			delete(s.pending, h)
 			s.admitLocked(op)
+			if s.wal != nil {
+				_ = s.wal.appendOp(op.Raw())
+			}
 			accepted++
 		}
 	}
