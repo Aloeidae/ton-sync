@@ -11,3 +11,4 @@ coverage/
 .ton-sync-data/
 .verify-tmp/
 .verify-evidence/
+.demo/

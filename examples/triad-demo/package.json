@@ -1,0 +1,15 @@
+{
+  "name": "ton-triad-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/browser-app.ts --bundle --format=esm --outfile=site/app.js --minify"
+  },
+  "dependencies": {
+    "yjs": "^13.6.24"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}
